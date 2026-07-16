@@ -1005,16 +1005,6 @@ letter-spacing: 0.25rem;
         gap: 10px; 
     }
 
-    /* タイトルの左の丸ポチを作る */
-    .manga-list-title::before {
-        content: '';
-        display: block;
-        width: 6px;
-        height: 6px;
-        background-color: #fff;
-        border-radius: 50%;
-    }
-
     /* --- 3列のグリッドレイアウト --- */
     .manga-grid {
         display: grid;
