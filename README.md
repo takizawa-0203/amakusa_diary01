@@ -1,1 +1,0 @@
-# amakusa_diary01
