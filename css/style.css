@@ -1,0 +1,1151 @@
+@charset "UTF-8";
+
+/* =========================================
+   1. Reset & Base Styles (全体設定)
+========================================= */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: clamp(12px, 1.5vw, 16px);
+    font-family: "IBM Plex Sans JP", sans-serif;
+    font-feature-settings: "palt";
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: #1F0B3D;
+    font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+/* 背景画像の設定 */
+.bg-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh; 
+    background-color: #0F0404;
+    background-image: url(../img/bg_pc.png);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* =========================================
+   2. Typography & Utilities (文字・汎用クラス)
+========================================= */
+.font_en {
+    font-family: "Baloo Tammudu 2", system-ui;
+    font-weight: 700;
+}
+
+.font_jp {
+    font-family: "Noto Sans JP", "IBM Plex Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: 0.04em;
+}
+
+/* =========================================
+   3. Layout & Components (スマホ用・基本スタイル)
+========================================= */
+/* メインエリア */
+main {
+    min-width: 350px;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 0;
+    background-image: linear-gradient(#2e2456 5%, #5364c8 35%, #c5ecff 80%);
+}
+
+.main_container {
+    width: 100%;
+}
+
+.topview{
+    background-image: url(../img/topveiw_star.png);
+    padding-bottom: 80px;
+}
+
+.title{
+    padding: 100px 0 10px;
+    color: #fff;
+}
+.title h1 span{
+    display:flex;
+    justify-content: center;
+}
+.title_small{
+    font-size:22px ;
+    font-weight: 400;
+}
+
+.title_strong{
+    font-size: 45px;
+}
+
+.keyv{
+    position: relative;
+}
+
+.keyv_deco{
+    position: absolute;
+    top: -55px;
+    left:20px;
+}
+.keyv_deco img{
+    width: auto;
+    height: 55px;
+}
+
+.keyv_img {
+    margin:60px 30px;
+}
+
+.top_text{
+    text-align: center;
+    color: #fff;
+    line-height: 2.5;
+    font-size: 16px;
+    padding: 30px 0;
+    letter-spacing: 0.15rem;
+}
+
+/* -----------------------------
+   左カラム
+----------------------------- */
+
+.pc_left {
+    display: none;
+}
+
+/* -----------------------------
+   ナビゲーション・ハンバーガー
+----------------------------- */
+nav {
+    position: relative;
+}
+
+
+/* メニューボタン (スマホ用) */
+.openbtn {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 999;
+    padding: 35px 30px;
+    background-image: url(../img/bg_hm_o.png);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* メニュー本体  */
+.nav {
+    position: fixed;
+    top: 0;
+    right: -100%; 
+    z-index: 998;
+    width:300px;
+    height: 443px;
+    /* padding:25px; */
+    background-image: url(../img/bg_nav.png);
+    background-position: right top;
+    background-repeat: no-repeat;
+    background-size: contain;
+    transition: right 0.3s ease;
+}
+.nav_title{
+    text-align: center;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.nav-inner {
+    margin-top: 45px;
+}
+
+/* JSで付与されるクラス */
+.nav.is-active {
+    right: 0; 
+}
+
+#g-navi {
+    margin: 10px 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    font-size: clamp(14px, 3vw, 17px);
+}
+
+.g-navi_i a {
+    display: block;
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: all .3s;
+    font-size: 18px;
+}
+
+.g-navi_i a:hover{
+    color: #E15370;
+}
+
+.nav_sns{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: clamp(15px, 3vw, 20px) auto;
+}
+
+.nav_sns a{
+    transition: all .3s;
+}
+
+.nav_sns a:hover{
+    transform: scale(1.2);
+}
+
+.openbtn_text {
+    display: inline-block; 
+    vertical-align: sub;
+    margin: 0;
+    font-size: 15px;
+}
+
+.nav-inner::before{
+        content: "";
+        display: block;
+        background-image: url(../img/nav_deco.png);
+        background-repeat: no-repeat;
+        background-size: contain;
+        width: 80px;
+        height: 80px;
+        position: absolute;
+        left: -20px;
+        bottom: -30px;
+    }
+
+
+/* -----------------------------
+   オーバーレイ（暗い背景）
+----------------------------- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110vh; 
+    background-color: rgba(0, 0, 0, 0.6); 
+    z-index: 997; 
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* -----------------------------
+   スクロールを止めるクラス
+----------------------------- */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* -----------------------------
+   火星人日記
+----------------------------- */
+
+/* about */
+.about01{
+    padding: 80px 25px 25px;
+    background-color:#F0F3FC;
+    position: relative;
+}
+
+.about01::before{
+    content: "";
+    display: block;
+    background-image: url(../img/bg_about1_top.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 100%;
+    height: 100px;
+    position: absolute;
+    left: 0;
+    top: -15px;
+}
+.about01::after{
+    content: "";
+    display: block;
+    background-image: url(../img/bg_about1_bottom.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 100%;
+    height: 100px;
+    position: absolute;
+    left: 0;
+    bottom: -99px;
+}
+
+.about01_title{
+    font-family: "IBM Plex Sans JP", sans-serif;
+    font-size:30px;
+    font-weight: 600;
+    text-align: center;
+    margin: auto;
+    margin-top: 10px;	margin-bottom: 40px;
+    margin-bottom: 35px;	
+}	
+
+.about01_title_spacing{	
+letter-spacing: 0.25rem;	
+}
+
+.about01_text_container{
+    text-align: center;    
+    font-size: 16px;
+}
+
+.about01_text_container span{
+    display: flex;
+    justify-content: center;
+    padding-bottom: 30px;
+    line-height: 30px;
+    letter-spacing: 0.15rem;
+}
+
+/* -----------------------------
+ストーリー
+----------------------------- */
+.story{
+    padding: 200px 0;
+    background-image: url(../img/topveiw_star.png);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.story::before{
+    content: '';
+    display: block;
+    position: relative;
+    top: 15%;
+    left: 5%;
+    z-index: 1;
+    width: 130px;
+    height: 150px;
+    background-image: url(../img/bg_deco.png);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    transform: rotate(20deg);
+    animation: sway 4s ease-in-out infinite; 
+}
+
+.story_title{
+    font-size:32px;
+    font-weight: 500;
+    text-align: center;
+    margin: auto;
+    margin-bottom: 30px;
+    color: #fff;
+    letter-spacing: 20%;
+}
+
+
+/* カルーセル */
+.story_area {
+    position: relative;
+    padding: 40px 0 60px; 
+    overflow: hidden; 
+}
+
+.slider {
+    margin: 0;
+    padding: 0;
+}
+
+/* 各スライドのベースデザイン */
+.slider-item {
+    position: relative;
+    background: #fff;
+    padding: 15px;
+    margin: 0 10px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition-duration: .5s;
+    transform: scale(0.85);
+    opacity: 0.8;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 中央のアクティブなスライド */
+.slider .slick-center {
+    transform: scale(1);
+    opacity: 1;
+    z-index: 10;
+    transition-duration: .5s;
+}
+
+.slider .slick-center img{
+     transition-duration: .5s; 
+}
+.slider .slick-center img:hover{
+    transform: scale(1.05);
+   }
+
+/* 左上の「1章」タグ */
+.card_title {
+    position: absolute;
+    top: 0px;
+    left: -10px;
+    background-color: #8c92cd; /* タグの紫色 */
+    color: #fff;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 2px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    z-index: 2;
+    margin: 0;
+}
+
+/* マンガ画像 */
+.manga_area img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 2px solid #333; 
+}
+
+/* -----------------------------
+   矢印ボタン
+----------------------------- */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    background: transparent;
+    border: none;
+    color: #3b2c5c;
+    font-size: 36px;
+    cursor: pointer;
+    outline: none;
+    padding: 0;
+    transition: all .3s;
+}
+
+.carousel-arrow:hover{
+    color: #E15370;
+    /* transform: scale(1.05); */
+}
+
+.carousel-arrow-prev {
+    left: 2%; 
+}
+
+.carousel-arrow-next {
+    right: 2%; 
+}
+
+/* -----------------------------
+   ドット（ページネーション）
+----------------------------- */
+.slick-dots {
+    position: absolute;
+    bottom: -25px;
+    width: 100%;
+    text-align: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.slick-dots li {
+    display: inline-block;
+    margin: 0 6px;
+}
+
+.slick-dots li button {
+    font-size: 0; 
+    display: block;
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    cursor: pointer;
+    color: transparent;
+    border: none;
+    outline: none;
+    background: rgba(150, 150, 150, 0.5);
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+/* アクティブなドット（現在表示中のページ） */
+.slick-dots li.slick-active button {
+    background: #fff; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+
+/* view more */
+.story_viewmore{
+    text-align: center;
+    margin: 20px auto;
+    background-color:#fff;
+    border-radius: 60px;
+    width: fit-content;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    backface-visibility: hidden;
+}
+.story_viewmore a{
+    display: inline-block;
+    padding: 10px 20px;
+    color: #3b2c5c;
+    text-decoration: none;
+    font-size:16px;
+    font-weight: bold;
+    letter-spacing: 0.1rem;
+    border-radius: 60px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.story_viewmore:hover{
+    transform: scale(1.05);
+}
+.story_viewmore a:hover {
+    border-radius: 60px;
+    background-color: #3b2c5c;
+    color: #fff;
+}
+
+/* -----------------------------
+天草と火星
+----------------------------- */
+.about02{
+    padding: 80px 25px;
+    background-color:#F1F9FF;
+    position: relative;
+}
+
+.about02::before{
+    content: "";
+    display: block;
+    background-image: url(../img/bg_about2_top.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 100px;
+    position: absolute;
+    left: 0;
+    top: -100px;
+}
+.about02::after{
+    content: "";
+    display: block;
+    background-image: url(../img/bg_about2_bottom.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 141px;
+    position: absolute;
+    left: 0;
+    bottom: -100px;
+}
+
+.about02_title{
+    font-family: "IBM Plex Sans JP", sans-serif;
+    font-size:30px;
+    font-weight: 600;
+    text-align: center;
+    margin: auto;
+    margin-bottom: 35px;
+}
+
+.about02_title_spacing {
+letter-spacing: 0.25rem;	
+}
+
+.about02_text_group{
+    display: block;
+    margin-bottom: 30px;
+    line-height: 33px;
+    justify-content: center;
+    text-align: center;
+}
+
+.about02_text {
+    font-size: 16px;
+}
+
+.about02_text_strong{
+    font-size:23px;
+    font-weight:700;
+}
+
+.about02_text_group:nth-child(1) .about02_text_strong{
+    color: #E35A73;
+}
+.about02_text_group:nth-child(2) .about02_text_strong,
+.about02_text_group:nth-child(4) .about02_text_strong:nth-child(1){
+    color: #778CD8;
+}
+
+/* -----------------------------
+移住をお考えの方へ
+----------------------------- */
+.emigration{
+    margin-top: 250px;
+    padding-bottom: 50px;
+    background-image: url(../img/bg_emigration.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.emigration_img01{
+    position: absolute;
+    top: -45px;
+    left: 40px;
+}
+
+.emigration_img02{
+    position: absolute;
+    top: -121px;
+    right: 21px;
+}
+
+.emigration_title{
+    font-family: "IBM Plex Sans JP", sans-serif;
+    font-size:25px;
+    font-weight: 500;
+    text-align: center;
+    margin: 30px auto;
+    padding-top: 80px;
+    color: #fff;
+}
+
+.emigration_link a{
+    color: #fff;
+    text-decoration: none;
+    margin: auto;
+    transition: all .3s;
+}
+
+.emigration_botan{
+    background-color:#2A90B5;
+    font-size: 16px;
+    padding: 10px 20px;
+    margin:15px 70px;
+    border-radius: 50px;
+    text-align: center;
+    transition: all .3s;
+    box-shadow: 0px 4px 5px 0px rgba(44, 125, 154, 1);
+}
+
+.emigration_botan:hover{
+    background-color: #eefaff;
+    transform: scale(1.05);
+    
+}
+
+.emigration_link a:hover{
+    color: #003447;
+}
+
+/* -----------------------------
+フッター
+----------------------------- */
+footer {
+    padding: 30px 0 0;
+    background-color: aliceblue;
+}
+
+.footer_sns{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px auto;
+}
+
+.footer_sns a{
+    transition: all .3s;
+}
+
+.footer_sns a:hover{
+    transform: scale(1.2);
+}
+
+.footer_link{
+    font-family: "IBM Plex Sans JP", sans-serif;
+    display: flex;
+    margin: 20px auto;
+    justify-content: center;
+    font-size: 13px;
+}
+
+
+.footer_link a{
+    color: #0F0404;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.footer_link a:hover{
+    color: #2A90B5;
+}
+.copy{
+    background-color: #2A90B5;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 12px;
+    color: #fff;
+}
+
+
+/* =========================================
+   下層ページ
+========================================= */
+    .main_inline{
+        background-image:url(../img/topveiw_star.png)
+    }
+
+    /* --- 日記一覧 --- */
+    .veiwmore_top{
+        padding-top: 90px;
+    }
+    .veiwmore_top_title{
+        font-family: "Baloo Tammudu 2", system-ui;
+        color: #fff;
+        font-size:30px;
+        font-weight: 600;
+        text-align: center;
+        margin: auto;
+        margin-bottom: 40px;
+    }
+
+    .veiwmore_top_spacing {
+letter-spacing: 0.25rem;	
+    } 
+
+    /* --- 3列のグリッドレイアウト --- */
+    .veiwmore_manga-grid{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: clamp(10px, 1.5vw, 15px);
+        margin: clamp(10px, 1.5vw, 20px);
+    }
+
+    .veiwmore_manga-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color:rgba(149, 190, 207, 0.14);
+        color: #fff;
+        border: 1px solid #6369D8;
+        text-decoration: none;
+        padding: 8px 2px;
+        border-radius: 999px; 
+        font-family: 'Zen Maru Gothic', sans-serif;
+        font-weight: 600;
+        font-size: clamp(14px, 1.2vw, 16px);
+        text-align: center;
+        line-height: 1.1;
+        letter-spacing: 0.02em;
+        transition: all 0.3s ease;
+    }
+    .veiwmore_manga-btn:hover {
+        background-color:rgba(149, 190, 207, 0.60);
+        opacity: 0.8;
+        transform: translateY(-2px); 
+    }
+
+    .veiwmore_heading{
+        font-family: "IBM Plex Sans JP", sans-serif;
+        color: #2E2456;
+        font-size:clamp(14px, 1.2vw, 18px);
+        font-weight: 600;
+        letter-spacing: 0.15rem;
+        text-align: center;
+        margin:65px auto 50px;
+        border-radius: 7px;
+        background-color: #fff;
+        padding:7px 10px;
+        width: fit-content;
+    }
+
+    .veiwmore_data{
+        position: relative;
+    }
+    /* --- マンガ配列 --- */
+    .veiwmore_manga {
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+        gap: 50px;        
+        margin: 120px auto;
+        padding: 0 30px;
+    }
+
+    .manga_item {
+        position: relative;
+        width: 100%;
+        max-width: 400px;  
+        display: flex;
+        justify-content: center;
+    }
+
+    /* 白いフチのついた画像コンテナ */
+    .manga_img_wrap {
+        background-color: #fff;
+        padding: 16px; 
+        box-sizing: border-box;
+        border-radius: 10px;
+        width: 100%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    }
+
+    .manga_img_wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* 左側の丸付き番号 */
+    .manga_number {
+        position: absolute;
+        left: 5px; 
+        top: 5px;
+        width: 40px;
+        height: 40px;
+        background-color: #1C1236;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 0.1rem;
+    }
+
+    .go_home_btn{
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #333;
+        text-decoration:none;
+        transition: all 0.3s ease;
+    }
+
+    .go_home_text{
+        background-color: #fff;
+        padding:10px 30px;
+        border-radius: 50px;
+        box-shadow: 0 4px 10px rgba(97, 97, 97, 0.4);
+        transition: all 0.3s ease; 
+    }
+
+    .go_home_text:hover{
+        background-color: #2A90B5;
+        transform: scale(1.05);
+    }
+
+    .go_home_btn:hover{
+        color: #fff;
+    }
+
+    
+
+    .go_top{
+        color: #FD5E30;
+        font-family: "Baloo Tammudu 2", system-ui;
+        text-decoration: none;
+        position:absolute;
+        bottom:-27px;
+        text-shadow: -2px -2px 0 #fff, 0px -2px 0 #fff, 2px -2px 0 #fff, -2px 0px 0 #fff, 2px 0px 0 #fff, -2px 2px 0 #fff, 0px 2px 0 #fff, 2px 2px 0 #fff;
+    }
+
+    .go_top_btn{
+        position: fixed;
+        z-index: 999; 
+        bottom: 30px;
+        right: 20px;
+        width: 70px;
+        height: 60px;
+        background-image:url(../img/bg_top.png);
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .go_top_btn:hover{
+        background-image: url(../img/bg_top_hover.png);
+        transform: scale(1.05);
+    }
+
+
+
+/* =========================================
+   4. PC Layout (画面幅768px以上)
+========================================= */
+@media screen and (min-width: 900px) {
+    
+    /* 左右カラムを画面の両端に固定 */
+    .pc_left {
+        display: block; 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: calc(50% - 225px);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pc_right {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 10;
+        width: calc(50% - 225px);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* 中央コンテンツの余白調整 */
+    .main_container {
+        min-height: 100vh;
+    }
+
+        
+    body::after {
+        content: '';
+        display: block;
+        position: fixed;
+        top: 15%;
+        left: 5%;
+        z-index: 1;
+        width: 130px;
+        height: 150px;
+        background-image: url(../img/bg_deco.png);
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        transform: rotate(20deg); 
+        animation: sway 4s ease-in-out infinite;
+    }
+    @keyframes sway {
+        0% {
+            transform: rotate(20deg); /* スタート時の角度 */
+        }
+        50% {
+            transform: rotate(33deg); /* 少し右に回転 */
+        }
+        100% {
+            transform: rotate(20deg); /* 元の角度に戻る */
+        }
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    
+
+    /* -----------------------------
+        左カラム
+        ----------------------------- */
+    
+
+    /* --- 全体の枠と背景 --- */
+    .manga-list-box {
+        position: absolute;
+        bottom: 50px; 
+        left: 50%; 
+        transform: translateX(-50%);  
+        z-index: 10;  
+        width: 90%;
+        max-width: 380px;
+        box-sizing: border-box; 
+        background-color: rgba(100, 140, 230, 0.4);
+        border-radius: 16px;
+        padding: clamp(15px, 3vw, 20px);
+    }
+
+    /* --- タイトル（漫画一覧） --- */
+    .manga-list-title {
+        color: #fff;
+        padding: clamp(15px, 3vw, 20px);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px; 
+    }
+
+    /* タイトルの左の丸ポチを作る */
+    .manga-list-title::before {
+        content: '';
+        display: block;
+        width: 6px;
+        height: 6px;
+        background-color: #fff;
+        border-radius: 50%;
+    }
+
+    /* --- 3列のグリッドレイアウト --- */
+    .manga-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: clamp(5px, 1.5vw, 15px);
+    }
+
+    /* --- 各ボタン（Day 1-10 など） --- */
+    .manga-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #4350B6;
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 2px;
+        border-radius: 999px; 
+        font-family: 'Zen Maru Gothic', sans-serif;
+        font-weight: 600;
+        font-size: clamp(10px, 1.2vw, 14px);
+        text-align: center;
+        line-height: 1.1;
+        letter-spacing: 0.02em;
+        transition: all 0.3s ease;
+    }
+
+    /* マウスを乗せた時の動き */
+    .manga-btn:hover {
+        opacity: 0.8;
+        transform: translateY(-2px); 
+    }
+
+    /* --- 右下のキャラクター配置 --- */
+    .dolphin-img {
+        position: absolute;
+        bottom: -25px;
+        right: -15px; 
+        width: clamp(60px, 20%, 90px); 
+        z-index: 2;
+    }
+
+    
+    /* -----------------------------
+       PC版：メニューの通常表示
+    ----------------------------- */
+    .header_menu {
+        position: absolute;
+        z-index: 2;
+        top: 25vh;
+        left: 50%;
+        transform: translateX(-50%);
+        padding:clamp(15px, 3vw, 40px);
+        background-image: url(../img/bg_nav.png);
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+
+    .header_menu::before{
+        content: "";
+        display: block;
+        background-image: url(../img/nav_deco.png);
+        background-repeat: no-repeat;
+        background-size: contain;
+        width: 80px;
+        height: 80px;
+        position: absolute;
+        left: -15px;
+        bottom: 0;
+    }
+
+    .nav-inner::before {
+        display: none;
+    }
+
+    .openbtn {
+        display: none; 
+    }
+
+    .nav {
+        position: static;
+        width: 200px;
+        height: auto;
+        margin: auto;
+        background: transparent;
+        box-shadow: none;
+    }
+    
+    .g-navi_i a {
+        padding: clamp(5px, 3vw, 10px);
+        font-size:calc(0.2vw + 0.9rem);
+        border-bottom: none;
+        text-align: center; 
+    }
+
+
+    .emigration_botan{
+    background-color:#2A90B5;
+    padding: 10px 20px;
+    margin:15px 100px;
+    border-radius: 50px;
+    text-align: center;
+    transition: all .3s;
+    box-shadow: 0px 4px 5px 0px rgba(44, 125, 154, 1);
+    }
+
+    .story::before{
+        display: none;
+    }
+
+    
+    .emigration_img01{
+        position: absolute;
+        top: -40px;
+        left: 30px;
+    }
+
+    .emigration_img02{
+        position: absolute;
+        top: -127px;
+        right: 77px;
+    }
+
+    /* =========================================
+    下層ページ
+    ========================================= */
+    .go_top_btn{
+        bottom: 60px;
+        right: 60px;
+        width: 75px;
+        height: 65px;
+    }
+
+}
